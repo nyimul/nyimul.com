@@ -270,7 +270,7 @@ export const faq: FaqItem[] = [
     eventIds: ["holud"],
   },
   { question: "How many people can I bring? Can I bring a plus-one?", answer: "When you complete the RSVP form, you will be shown exactly how many seats per event are saved for you, your family, or any plus-ones. Please read this carefully, and let us know if something looks wrong. You can contact us at " + couple.contactEmail },
-  { question: "Are children invited?", answer: "Yes, we love your little ones! We kindly ask that you please keep an eye on them during ceremonies." },
+  { question: "Are children invited?", answer: "Your head count on the RSVP form will reflect whether your children or plus one(s) are invited or not. If your little ones are invited, we please ask you to please keep an eye on them at all times!" },
   { question: "Is there parking?", answer: "There is free, on-site parking." },
   { question: "Will there be alcohol?", answer: "No, alcohol will not be served." },
   { question: "Is the ceremony unplugged? Can I take photos?", answer: "We only ask that you refrain from recording the actual Nikkah ceremony.", eventIds: ["nikkah"] },
