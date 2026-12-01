@@ -193,7 +193,7 @@ export const recommendations: RecommendationGroup[] = [
       { name: "Pokeworks", what: "Our favorite poke", area: "Peachtree Corners", minutes: 10, address: "5160 Town Center Blvd Ste 520, Peachtree Corners, GA 30092" },
       { name: "LanZhou Ramen", what: "Hand-pulled noodles", area: "Buford Highway", minutes: 10, address: "5231 Buford Hwy NE, Doraville, GA 30340" },
       { name: "Cafe Maiko", what: "Dessert", area: "Buford Highway", minutes: 10, address: "5306 Buford Hwy NE Ste B, Doraville, GA 30340" },
-      { name: "Dhaka Guys", what: "Bengali snacks and street food", area: "Buford Highway", minutes: 10, address: "5382 Buford Hwy NE Ste C, Doraville, GA 30340" },
+      { name: "Dhaka Guys", what: "Bengali snacks and street food", area: "Buford Highway", minutes: 10, address: "5382 Buford Hwy NE Ste C, Doraville, GA 30340", halal: true },
       { name: "Pad Thai", what: "Our favorite Thai", area: "Duluth", minutes: 15, address: "2180 Pleasant Hill Rd B3, Duluth, GA 30096" },
       { name: "Big Sister's Kitchen", what: "Our favorite Korean", area: "Duluth", minutes: 15, address: "3095 Peachtree Industrial Blvd Ste 100, Duluth, GA 30097" },
       { name: "Jeni's Splendid Ice Creams", what: "Ice cream", area: "Several locations", minutes: 15 },
@@ -201,7 +201,7 @@ export const recommendations: RecommendationGroup[] = [
       { name: "Botiwalla by Chai Pani", what: "Our favorite Indian", area: "Ponce City Market", minutes: 30, address: "675 Ponce De Leon Ave NE, Atlanta, GA 30308" },
       { name: "Agavero", what: "Our favorite Mexican", area: "West Midtown", minutes: 30, address: "1133 Huff Rd NW Ste C, Atlanta, GA 30318" },
       // Halal places. `halal: true` puts "Halal options served here" (halalLabel) next to the name.
-      // Minutes from a routing check on 27 Nov 2026, same method as above.
+      // Minutes from routing checks on 27 Nov and 1 Dec 2026, same method as above.
       { name: "Shahi Grill", what: "Inside Shahi Bazaar", area: "Lawrenceville", minutes: 25, address: "851 Oak Rd SW, Lawrenceville, GA 30044", halal: true },
       { name: "Al Amin", what: "Bangladeshi", area: "Buford Highway", minutes: 10, address: "5466 Buford Hwy NE, Doraville, GA 30340", halal: true },
       { name: "Asma's Cuisine", what: "Indian and Pakistani", area: "Duluth", minutes: 15, address: "3099 Breckinridge Blvd Ste 114B, Duluth, GA 30096", halal: true },
@@ -209,6 +209,8 @@ export const recommendations: RecommendationGroup[] = [
       { name: "Masala Indian Cuisine", area: "Decatur", minutes: 20, address: "1713 Church St, Decatur, GA 30033", halal: true },
       { name: "Zyka", what: "Hyderabadi Indian", area: "Decatur", minutes: 20, address: "1677 Scott Blvd, Decatur, GA 30033", halal: true },
       { name: "Safi's Kitchen", what: "Afghan", area: "Norcross", minutes: 10, address: "4650 Jimmy Carter Blvd Ste 133A, Norcross, GA 30093", halal: true },
+      // Alpharetta (3630 Old Milton Pkwy, 20 min) and Johns Creek (3651-D Peachtree Pkwy, Suwanee, 15 min).
+      { name: "Kimchi Red", what: "Korean fried chicken", area: "Several locations", minutes: 15, halal: true },
     ],
   },
   {
