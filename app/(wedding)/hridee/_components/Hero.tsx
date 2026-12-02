@@ -1,15 +1,15 @@
 /**
  * Hero: the first screen. One full-bleed engagement photo (portrait on phones, the wide one on
  * desktop), the monogram big in the sky (drawn by Nav.tsx, which later docks it in the corner),
- * your names, a personal welcome, the date of the guest's first event, the city, and one big
+ * your names, a personal welcome, the day(s) of the guest's events ("April 9–10, 2027" when they
+ * are invited on both days), the city, and one big
  * RSVP button. Nothing else.
  *
  * Deliberately NOT wrapped in <Reveal>: it must be visible before any JavaScript runs, and the
  * photo is the only image on the page that loads eagerly.
  */
 import { couple, wedding } from "../../_lib/content";
-import { formatDate } from "../../_lib/format";
-import type { WeddingEvent } from "../../_lib/types";
+import { formatDays } from "../../_lib/format";
 import { heroPhoto } from "../../_photos";
 import HeroRsvpButton from "./HeroRsvpButton";
 import Photo from "./Photo";
@@ -17,11 +17,11 @@ import Photo from "./Photo";
 type Props = {
   /** The signed-in party's name, e.g. "The Karim Family". */
   guestName: string;
-  /** The party's first event, or undefined if they have none yet. */
-  firstEvent?: WeddingEvent;
+  /** The dates of the party's events (ISO), or empty if they have none yet. */
+  eventDates: string[];
 };
 
-export default function Hero({ guestName, firstEvent }: Props) {
+export default function Hero({ guestName, eventDates }: Props) {
   return (
     <section id="top" className="relative flex min-h-svh flex-col justify-end overflow-hidden bg-ink text-white">
       <Photo photo={heroPhoto} sizes="100vw" eager />
@@ -34,9 +34,9 @@ export default function Hero({ guestName, firstEvent }: Props) {
             {couple.names[0]} <em className="ampersand text-white/75">&amp;</em> {couple.names[1]}
           </h1>
           <p className="shadow-text mt-4 text-lg leading-snug short:mt-2 short:text-base md:text-xl">
-            {firstEvent && (
+            {eventDates.length > 0 && (
               <>
-                {formatDate(firstEvent.date)}
+                {formatDays(eventDates)}
                 <span className="hidden md:inline"> · </span>
                 <br className="md:hidden" />
               </>

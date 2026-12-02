@@ -4,6 +4,10 @@
  * The RSVP stepper, one screen at a time:
  *   one screen per event the party is invited to  ->  extras (dietary, song, message)  ->  confirm  ->  thank you
  *
+ * The thank-you screen offers "Add to your calendar" (Google Calendar, or the .ics file for Apple
+ * and Outlook, the same two choices as the home page) for each event someone in the party is
+ * coming to, as just sent. Events everyone declined aren't offered.
+ *
  * On an event screen, each person named on the invitation gets Coming / Can't make it. The
  * invites without a name ("open spots") are one counter: "How many others are coming?", with
  * optional name boxes. The two never affect each other: a named person's seat is theirs, so
@@ -22,7 +26,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { formatDate, formatTime, joinList, whoFor } from "../../_lib/format";
 import type { EventId, Guest } from "../../_lib/types";
-import { cardClass, choiceButton, helpText, inputClass, primaryButton, roundButton, secondaryButton } from "../../_lib/ui";
+import { cardClass, choiceButton, helpText, inputClass, primaryButton, roundButton, secondaryButton, smallButton } from "../../_lib/ui";
 import { submitRsvp } from "./actions";
 
 export type RsvpEvent = {
@@ -34,6 +38,9 @@ export type RsvpEvent = {
   maxGuests: number;
   /** The guests who may come to this event (everyone, unless the sheet named some). */
   guestIds: string[];
+  /** "Add to calendar" links for the thank-you screen, built on the server (page.tsx). */
+  googleUrl: string;
+  icsUrl: string;
 };
 
 type Props = {
@@ -133,12 +140,36 @@ export default function RsvpForm(props: Props) {
 
   if (done) {
     const comingToSomething = guests.some(attendingAny);
+    const calendarEvents = events.filter((e) => comingTo(e).length > 0);
     return (
       <div className="mt-10 text-center">
         <h2 className="text-3xl md:text-4xl">{comingToSomething ? "Thank you! We can't wait to see you." : "Thank you for letting us know."}</h2>
         <p className="mt-4 text-lg text-muted">
           Your RSVP is saved. You can change it any time until {formatDate(props.deadline, { weekday: false })} by coming back to this page.
         </p>
+        {calendarEvents.length > 0 && (
+          <div className="mt-10">
+            <h3 className="text-2xl md:text-3xl">Add to your calendar</h3>
+            <ul className="mt-4 space-y-4 text-left">
+              {calendarEvents.map((e) => (
+                <li key={e.id} className={cardClass}>
+                  <p className="font-display text-2xl">{e.name}</p>
+                  <p className="mt-1 text-muted">
+                    {formatDate(e.date)} at {formatTime(e.startTime)}
+                  </p>
+                  <div className="mt-4 grid grid-cols-2 gap-3">
+                    <a href={e.googleUrl} target="_blank" rel="noopener noreferrer" className={smallButton}>
+                      Google Calendar
+                    </a>
+                    <a href={e.icsUrl} className={smallButton}>
+                      Apple or Outlook
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <Link href="/hridee" className={`${primaryButton} mt-8`}>
           Back to the wedding page
         </Link>

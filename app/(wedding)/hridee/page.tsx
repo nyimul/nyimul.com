@@ -38,7 +38,7 @@ export default async function WeddingHome() {
     <>
       <Nav />
       <main className="relative">
-        <Hero guestName={party.displayName} firstEvent={myEvents[0]} />
+        <Hero guestName={party.displayName} eventDates={myEvents.map((e) => e.date)} />
         <Events events={myEvents} onlyFor={onlyFor} family={party.family} />
         <RsvpCta />
         <OurStory />
