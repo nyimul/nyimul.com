@@ -12,6 +12,7 @@
  */
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { googleCalendarUrl } from "../../_lib/calendar";
 import { couple, wedding } from "../../_lib/content";
 import { isRsvpClosed } from "../../_lib/format";
 import { eventsFor } from "../../_lib/party";
@@ -38,6 +39,8 @@ export default async function RsvpPage() {
     venueName: e.venue.name,
     maxGuests: invitations.get(e.id)?.maxGuests ?? 0,
     guestIds: invitations.get(e.id)?.guestIds ?? everyone,
+    googleUrl: googleCalendarUrl(e),
+    icsUrl: `/hridee/calendar/${e.id}.ics`,
   }));
 
   const initialAnswers: Record<string, boolean> = {};

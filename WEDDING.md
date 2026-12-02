@@ -197,7 +197,7 @@ This handles every case you described: couples (2 seats), families with kids (mo
 No lookup: the party comes from the session.
 1. **One screen per invited event**, showing only the guests invited to it: Coming / Can't make it for each named person, then one counter for the open spots ("How many others are coming? Up to 3") with optional name boxes. The two never affect each other: a named person's seat is theirs, so "Can't make it" doesn't free it up for someone else, and the counter's limit is the same whatever anyone answers. So by default, if everyone named says no, the family can still send others. The exception is a row marked "Others need a named guest": for each event, the counter stays locked at 0 until someone named says Coming, and the server enforces that too. An event for only some of the party says so: "We've saved 1 seat for Farid Karim." The server re-checks who may come to which event, and `max_guests`, anyway.
 2. **Extras**: dietary needs for everyone coming, a song request, a message.
-3. **Please confirm**: "You are RSVP'ing 4 people" for each event, with the names. Then **Confirm and send**, then a thank-you. Coming back later shows "You already replied" with every answer pre-filled.
+3. **Please confirm**: "You are RSVP'ing 4 people" for each event, with the names. Then **Confirm and send**, then a thank-you with "Add to your calendar" (Google Calendar, or Apple or Outlook, as on the home page) for each event someone in the party is coming to. Events everyone declined aren't offered. Coming back later shows "You already replied" with every answer pre-filled.
 
 Still TODO: meal choice (once you know which events offer one), and the hotel block link on the thank-you screen.
 
