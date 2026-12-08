@@ -6,9 +6,8 @@ import { Bud, Flower, Frond } from './Krishnachura';
  * medallion that frames the portrait. Coordinates are in a 1000 x 820 box; the portrait sits in
  * the circle at HERO.cx/cy/r (page.tsx lines the photo up with it using percentages).
  *
- * Order of work: the medallion's rings and lotus petals draw themselves while the needle sews
- * the bough (flowers and leaves open behind it), then the needle hops down and finishes the
- * scalloped outer ring.
+ * Order of work: the medallion's rings and lotus petals draw themselves while the needle
+ * sews the bough, stitch-stroke by stitch-stroke, and the flowers and leaves open behind it.
  */
 
 export const HERO = { w: 1000, h: 820, cx: 520, cy: 525, r: 138 };
@@ -16,6 +15,9 @@ export const HERO = { w: 1000, h: 820, cx: 520, cy: 525, r: 138 };
 const MAIN = 'M1012,22 C905,22 800,70 690,74 C565,78 470,66 362,108 C292,135 222,186 126,192';
 /** Roughly how far along the main bough the needle is when it passes x. */
 const along = (x: number) => r2(Math.min(1, Math.max(0, (1012 - x) / 886)));
+// when the medallion's outer ring starts drawing itself, and for how long (ms)
+const RING_AT = 2200;
+const RING_FOR = 2800;
 
 export default function HeroArt() {
   const { cx, cy, r: R } = HERO;
@@ -44,8 +46,15 @@ export default function HeroArt() {
       ))}
       <path d={ring(cx, cy, R + 86)} stroke={T.marigold} strokeWidth="1.8" strokeDasharray={stitch(12, 7, 2)} data-grow="" data-delay="1500" data-dur="1500" />
 
+      {/* scalloped outer ring, with a dot dropping into each scallop as it passes */}
+      <path d={scallops(cx, cy, R + 95, 32, 13)} stroke={T.teal} strokeWidth="1.9" strokeDasharray={stitch(6.5, 3.6, 9)} data-grow="" data-delay={RING_AT} data-dur={RING_FOR} />
+      {Array.from({ length: DOTS }, (_, i) => {
+        const [dx, dy] = polar(cx, cy, R + 112, -90 + (i + 0.5) * (360 / DOTS));
+        return <circle key={`d${i}`} cx={dx} cy={dy} r="2.5" fill={i % 2 ? T.gold : T.flame} data-fill="" data-delay={Math.round(RING_AT + RING_FOR * (1 - (1 - (i + 0.5) / DOTS) ** (1 / 3)))} data-dur="320" />;
+      })}
+
       {/* ── Krishnachura bough ──────────────────────────────────────────────────────── */}
-      <path d={MAIN} stroke={T.wood} strokeWidth="3.2" strokeDasharray={stitch(11, 3.4, 3)} data-sew="" />
+      <path d={MAIN} stroke={T.wood} strokeWidth="3.2" strokeDasharray={stitch(11, 3.4, 3)} data-sew="" data-speed="1.5" />
       <path d="M1012,27 C905,28 800,76 690,80 C565,84 470,72 362,113" stroke={T.bark} strokeWidth="1.2" strokeDasharray="5 4" data-grow="" data-at="0.05" data-dur="1800" />
 
       <Frond x={1002} y={36} rot={66} len={124} pairs={10} tone={1} at={0.01} />
@@ -101,12 +110,6 @@ export default function HeroArt() {
       <path d="M750,71 C744,46 726,30 700,16" stroke={T.wood} strokeWidth="2.2" strokeDasharray={stitch(8, 3, 8)} data-sew="" />
       <Flower x={688} y={22} s={1.25} rot={-40} at={1} delay={40} />
 
-      {/* ── The needle finishes the medallion ───────────────────────────────────────── */}
-      <path d={scallops(cx, cy, R + 95, 32, 13)} stroke={T.teal} strokeWidth="1.9" strokeDasharray={stitch(6.5, 3.6, 9)} data-sew="" data-speed="1.5" />
-      {Array.from({ length: DOTS }, (_, i) => {
-        const [dx, dy] = polar(cx, cy, R + 112, -90 + (i + 0.5) * (360 / DOTS));
-        return <circle key={`d${i}`} cx={dx} cy={dy} r="2.5" fill={i % 2 ? T.gold : T.flame} data-fill="" data-at={r2((i + 0.5) / DOTS)} data-dur="320" />;
-      })}
     </>
   );
 }

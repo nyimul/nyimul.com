@@ -75,7 +75,7 @@ export default function Home() {
               fetchPriority="high"
             />
           </div>
-          <Sewn viewBox={`0 0 ${HERO.w} ${HERO.h}`} duration={5.8} delay={0.25} needle={1.9} eager>
+          <Sewn viewBox={`0 0 ${HERO.w} ${HERO.h}`} delay={0.25} needle={2.3} eager>
             <HeroArt />
           </Sewn>
         </div>
@@ -87,7 +87,7 @@ export default function Home() {
             <em>
               Nyimul.
               <Sewn className="underline" viewBox="0 0 300 24" preserveAspectRatio="none" needle={false} delay={0.9} eager>
-                <path d="M4,14 C38,3 70,22 110,12 S180,3 222,13 S276,19 296,7" stroke={T.red} strokeWidth="3" strokeDasharray="11 7" data-grow="" data-dur="1300" />
+                <path d="M4,14 C38,3 70,22 110,12 S180,3 222,13 S276,19 296,7" stroke={T.orchid} strokeWidth="3" strokeDasharray="11 7" data-grow="" data-dur="1300" />
               </Sewn>
             </em>
           </h1>
@@ -117,6 +117,8 @@ export default function Home() {
           ))}
         </div>
 
+        <p className="sew-hint">Click and drag to sew</p>
+
         <a href="#about" className="scroll-cue" aria-label="Scroll to about me">
           <Sewn viewBox="-40 -6 80 38" needle={false} delay={2.4} eager>
             <path d="M-32 0 L0 24 L32 0" stroke={T.marigold} strokeWidth="2.4" strokeDasharray="7 5" data-grow="" data-dur="1200" />
@@ -128,7 +130,7 @@ export default function Home() {
       <section className="scene" aria-label="Embroidered river scene with country boats">
         <Paar />
         <Frieze className="frieze-river">
-          <Sewn viewBox={`0 0 ${RIVER.w} ${RIVER.h}`} preserveAspectRatio="xMidYMid slice" duration={4.4} needle={1.9} threshold={0.3}>
+          <Sewn viewBox={`0 0 ${RIVER.w} ${RIVER.h}`} preserveAspectRatio="xMidYMid slice" needle={1.9} threshold={0.3}>
             <RiverScene />
           </Sewn>
         </Frieze>
@@ -139,8 +141,8 @@ export default function Home() {
       <section id="about" className="about">
         <div className="patch">
           <div className="patch-cloth" />
-          <Sewn className="patch-stitch" duration={3.4} needle={1.15} threshold={0.25}>
-            <rect width="100%" height="100%" rx="10" stroke={T.red} strokeWidth="2.2" strokeDasharray="11 7" data-sew="" />
+          <Sewn className="patch-stitch" needle={false} threshold={0.25}>
+            <rect width="100%" height="100%" rx="10" stroke={T.red} strokeWidth="2.2" strokeDasharray="11 7" data-grow="" data-dur="2800" />
           </Sewn>
           <div className="patch-body">
             <div className="patch-text">
@@ -171,7 +173,7 @@ export default function Home() {
               </Reveal>
             </div>
             <div className="patch-art">
-              <Sewn viewBox="-12 0 234 300" duration={3.2} delay={0.5} needle={1.1} threshold={0.35}>
+              <Sewn viewBox="-12 0 234 300" delay={0.4} needle={1.5} threshold={0.35}>
                 <Kalka />
               </Sewn>
               <p className="caption caption-ink">
@@ -186,7 +188,7 @@ export default function Home() {
       {/* ── Street ────────────────────────────────────────────────────────────────────── */}
       <section className="scene" aria-label="Embroidered street scene with a rickshaw, a baby taxi and a krishnachura tree">
         <Frieze className="frieze-road">
-          <Sewn viewBox={`0 0 ${ROAD.w} ${ROAD.h}`} preserveAspectRatio="xMidYMid slice" duration={5} needle={1.9} threshold={0.3}>
+          <Sewn viewBox={`0 0 ${ROAD.w} ${ROAD.h}`} preserveAspectRatio="xMidYMid slice" needle={1.9} threshold={0.3}>
             <RoadScene />
           </Sewn>
         </Frieze>
@@ -201,7 +203,7 @@ export default function Home() {
         </Reveal>
         <div className="swatches">
           <Reveal className="swatch swatch-indigo">
-            <Sewn viewBox="-40 -8 200 276" duration={2.6} needle={1.2} threshold={0.4}>
+            <Sewn viewBox="-40 -8 200 276" needle={1.3} threshold={0.4}>
               <Ektara />
             </Sewn>
             <h3>Music</h3>
@@ -211,7 +213,7 @@ export default function Home() {
             </p>
           </Reveal>
           <Reveal className="swatch swatch-cream" delay={120}>
-            <Sewn viewBox="-20 -40 260 230" duration={2.8} needle={1.15} threshold={0.4}>
+            <Sewn viewBox="-20 -40 260 230" needle={1.25} threshold={0.4}>
               <Camera />
             </Sewn>
             <h3>Photography</h3>
@@ -221,7 +223,7 @@ export default function Home() {
             </p>
           </Reveal>
           <Reveal className="swatch swatch-red" delay={240}>
-            <Sewn viewBox="-20 -4 220 280" duration={2.6} needle={1.2} threshold={0.4}>
+            <Sewn viewBox="-20 -4 220 280" needle={1.3} threshold={0.4}>
               <Kite />
             </Sewn>
             <h3>Creative projects</h3>
@@ -237,7 +239,7 @@ export default function Home() {
       <footer className="footer">
         <Paar flip />
         <div className="footer-art">
-          <Sewn viewBox="110 22 380 308" duration={4} needle={1.25} park threshold={0.45}>
+          <Sewn viewBox="110 22 380 308" duration={7} needle={1.35} park threshold={0.45}>
             <UnfinishedLotus />
           </Sewn>
         </div>
