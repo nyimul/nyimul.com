@@ -121,8 +121,195 @@ a:hover {
   transition: opacity 0.15s linear;
 }
 
-.sewn-needle-body {
-  filter: drop-shadow(1.5px 3px 1.5px rgb(0 0 0 / 0.55));
+/* the needle's shadow on the cloth: it parts from the needle as the needle lifts */
+.sewn-needle-shadow {
+  filter: blur(0.6px);
+}
+
+/* ── The needle cursor (components/NeedleCursor.tsx) ─────────────────────────────────── */
+
+/* a small box that rides on the pointer; the needle's tip is at its centre */
+.needle-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s linear;
+  will-change: transform;
+}
+
+.needle-cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* --lift is 0 on the cloth and 1 at the top of a pull: the shadow moves away with it */
+  filter: drop-shadow(calc(1px + var(--lift, 0) * 4px) calc(2.5px + var(--lift, 0) * 8px) 1.5px rgb(0 0 0 / 0.5));
+}
+
+/* re-threading with the next colour is a quick fade, not a jump */
+.needle-cursor-thread {
+  transition: stroke 0.3s linear;
+}
+
+/* pressing the mouse pushes the needle into the cloth a little */
+.needle-cursor-body {
+  transition: transform 0.12s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.needle-cursor.is-down .needle-cursor-body {
+  transform: scaleX(0.86);
+}
+
+/* ...unless it is sewing, when the component moves it in and out of the cloth itself */
+.needle-cursor.is-sewing .needle-cursor-body {
+  transform: none;
+}
+
+.needle-cursor-ring {
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.needle-cursor.is-link .needle-cursor-ring {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.needle-cursor.is-link.is-down .needle-cursor-ring {
+  transform: scale(0.7);
+}
+
+/* the needle is the cursor now, so the system one steps aside */
+html.has-needle,
+html.has-needle * {
+  cursor: none !important;
+}
+
+/* ── Sewing with the mouse (also NeedleCursor.tsx) ───────────────────────────────────── */
+
+/* everything the visitor has sewn: one svg over the whole page, scrolling with it */
+.sew-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity 0.35s linear;
+}
+
+.sew-layer.is-clearing {
+  opacity: 0;
+}
+
+/* the chalk mark: where the mouse has been but the needle has not sewn yet */
+.sew-chalk {
+  stroke: #f5e6c8;
+  stroke-width: 1.3;
+  stroke-dasharray: 1.5 5;
+  opacity: 0.55;
+  transition: opacity 0.3s linear;
+}
+
+.sew-line,
+.sew-stitch {
+  stroke-width: 2.7;
+}
+
+/* a little shadow under the thread so it sits on the cloth, not in it */
+.sew-shade {
+  stroke: rgb(0 0 0 / 0.4);
+  stroke-width: 3;
+  transform: translate(0.8px, 1.7px);
+}
+
+/* each new stitch arrives loose and is pulled tight */
+.sew-stitch {
+  animation: stitch-in 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes stitch-in {
+  from {
+    opacity: 0;
+    stroke-width: 5.5px;
+  }
+}
+
+html.is-sewing {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.unpick {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 60;
+  padding: 0.6rem 1rem;
+  border: 1.5px dashed var(--accent);
+  border-radius: 999px;
+  background: var(--cloth-raised);
+  color: var(--heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s 0.3s,
+    background-color 0.3s;
+}
+
+.unpick[data-show="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.unpick:hover {
+  background: #33261c;
+}
+
+/* shown only while the needle is the cursor, i.e. to people who can actually do it */
+.sew-hint {
+  position: absolute;
+  left: var(--gutter); /* bottom left: the Unpick button lives bottom right */
+  bottom: 1.5rem;
+  z-index: 3;
+  display: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  opacity: 0;
+  transition: opacity 0.8s 1.2s;
+}
+
+@media (min-width: 900px) {
+  .sew-hint {
+    display: block;
+  }
+}
+
+html.has-needle .sew-hint {
+  opacity: 1;
 }
 
 /* Text that settles into place as it scrolls into view (components/Reveal.tsx). */

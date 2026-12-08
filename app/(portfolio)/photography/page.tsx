@@ -8,7 +8,7 @@ export default function Photography() {
     <main className="stub">
       <Defs />
       <div className="swatch swatch-cream">
-        <Sewn viewBox="-20 -40 260 230" duration={2.8} needle={1.15} eager>
+        <Sewn viewBox="-20 -40 260 230" needle={1.25} eager>
           <Camera />
         </Sewn>
       </div>

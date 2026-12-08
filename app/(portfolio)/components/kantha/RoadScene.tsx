@@ -68,7 +68,7 @@ function Rickshaw() {
           {cloth.map((c, i) => (
             <path key={c} d={`M${P[0]},${P[1]} L${bows[i][0]},${bows[i][1]} A72,72 0 0 1 ${bows[i + 1][0]},${bows[i + 1][1]}Z`} fill={`url(#satin-${c})`} data-fill="" data-next="" data-at={r2(0.2 + i * 0.25)} />
           ))}
-          <path d={`M${bows[0][0]},${bows[0][1]} A72,72 0 0 1 ${bows[4][0]},${bows[4][1]}`} stroke={T.white} strokeWidth="2.6" strokeDasharray={stitch(7, 3, 52)} data-sew="" data-speed="0.6" />
+          <path d={`M${bows[0][0]},${bows[0][1]} A72,72 0 0 1 ${bows[4][0]},${bows[4][1]}`} stroke={T.white} strokeWidth="2.6" strokeDasharray={stitch(7, 3, 52)} data-sew="" />
           <path d={bows.map(([x, y]) => `M${P[0]},${P[1]} L${x},${y}`).join(' ')} stroke={T.cream} strokeWidth="1.5" strokeDasharray="5 2.6" data-grow="" data-at="0.4" data-dur="900" />
           <path d={`M${trim[0][0]},${trim[0][1]} A77,77 0 0 1 ${trim[1][0]},${trim[1][1]}`} stroke={T.gold} strokeWidth="3" strokeDasharray="0.1 7.4" data-grow="" data-at="0.2" data-dur="900" />
           <g data-fill="" data-at="1">
@@ -118,7 +118,7 @@ function BabyTaxi() {
               <path d="M155,57 L160,72" stroke={T.cream} strokeWidth="2.2" />
             </g>
           </g>
-          <path d={TAXI_BODY} stroke={T.white} strokeWidth="2.6" strokeDasharray={stitch(8, 3, 53)} data-sew="" />
+          <path d={TAXI_BODY} stroke={T.white} strokeWidth="2.6" strokeDasharray={stitch(8, 3, 53)} data-sew="" data-speed="1.4" />
 
           <path d="M17,86 L160,79 M62,81 L62,38 C62,31 66,28 73,28 L102,26 L102,80 M111,79 L111,26 L160,23 C164,23 166,25 165,29 L157,77" stroke={T.cream} strokeWidth="1.4" strokeDasharray="5 2.6" data-grow="" data-at="0.6" data-dur="1000" />
           <path d="M21,105 L168,98" stroke={T.red} strokeWidth="2.4" strokeDasharray="8 3" data-grow="" data-at="0.8" data-dur="600" />

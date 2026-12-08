@@ -22,6 +22,7 @@ export const T = {
   navy: '#2B3A8C',
   pink: '#E65C8F',
   plum: '#A8479A',
+  orchid: '#C56BD6',
   wood: '#B98554',
   bark: '#8D5E3A',
   ink: '#1A1511',

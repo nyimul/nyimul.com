@@ -7,6 +7,7 @@
  */
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Instrument_Sans, Tiro_Bangla } from "next/font/google";
+import NeedleCursor from "./components/NeedleCursor";
 import "./globals.css";
 
 // Fraunces is a soft, slightly wonky old-style serif: warm enough to sit next to embroidery.
@@ -57,8 +58,11 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${display.variable} ${sans.variable} ${bangla.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      {/* "relative" so the layer of visitor-sewn stitches can cover the whole page */}
+      <body className="relative min-h-full flex flex-col">
         {children}
+        {/* the mouse pointer as a swinging needle that sews when dragged (real mice only) */}
+        <NeedleCursor />
         {/* Without JavaScript nothing can be sewn in, so show the finished embroidery. */}
         <noscript>
           <style>{`.sewn [data-sew],.sewn [data-grow],.sewn [data-fill]{visibility:visible!important;animation:none!important}.reveal{opacity:1!important;transform:none!important}`}</style>

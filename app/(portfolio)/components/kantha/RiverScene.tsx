@@ -213,7 +213,7 @@ export default function RiverScene() {
           <path d="M630,312 L612,340 L622,344 L638,318Z" fill="url(#satin-wood)" data-fill="" data-next="" data-at="0.3" />
 
           <path d="M644,258 C700,292 760,298 820,298 C890,298 940,280 986,244 C956,300 900,338 820,338 C760,338 690,330 644,258Z" fill="url(#satin-bark)" data-fill="" data-next="" data-at="0.55" data-dur="900" />
-          <path d="M644,258 C700,292 760,298 820,298 C890,298 940,280 986,244 C956,300 900,338 820,338 C760,338 690,330 644,258Z" stroke={T.marigold} strokeWidth="2.6" strokeDasharray={stitch(8, 3.4, 24)} data-sew="" />
+          <path d="M644,258 C700,292 760,298 820,298 C890,298 940,280 986,244 C956,300 900,338 820,338 C760,338 690,330 644,258Z" stroke={T.marigold} strokeWidth="2.6" strokeDasharray={stitch(8, 3.4, 24)} data-sew="" data-speed="1.7" />
           <path d="M662,282 C712,312 768,318 822,318 C894,318 942,294 970,264" stroke={T.wood} strokeWidth="1.3" strokeDasharray="6 3.4" data-grow="" data-at="0.7" data-dur="700" />
           <path d="M676,300 C720,324 772,329 822,329 C884,329 928,310 954,286" stroke={T.wood} strokeWidth="1.1" strokeDasharray="5 4" opacity="0.8" data-grow="" data-at="0.8" data-dur="700" />
           <g data-fill="" data-at="1">
@@ -230,7 +230,7 @@ export default function RiverScene() {
           <path d="M726,263 V297 M752,257 V297 M778,263 V297 M708,280 H797 M716,268 H788" stroke={T.bark} strokeWidth="1.1" strokeDasharray="3 2.4" data-grow="" data-at="1" data-dur="600" />
 
           {/* mast, yard and the patchwork sail */}
-          <path d="M850,298 L850,78" stroke={T.wood} strokeWidth="3.4" strokeDasharray={stitch(10, 2.6, 25)} data-sew="" />
+          <path d="M850,298 L850,78" stroke={T.wood} strokeWidth="3.4" strokeDasharray={stitch(10, 2.6, 25)} data-sew="" data-speed="1.5" />
           <path d="M850,82 L982,246 M850,82 L650,258" stroke={T.cream} strokeWidth="0.9" strokeDasharray="7 5" opacity="0.6" data-grow="" data-at="1" data-dur="700" />
           <g className="amb-flag">
             <path d="M850,80 L850,58 L888,68 L850,78Z" fill="url(#satin-red)" data-fill="" data-at="1" />
@@ -250,7 +250,7 @@ export default function RiverScene() {
               <path d="M770,118 H980 M770,148 H980 M770,180 H980 M770,210 H980 M884,118 V148 M930,118 V148 M812,180 V210 M852,180 V210" stroke={T.ink} strokeWidth="1.1" strokeDasharray="4 3" opacity="0.55" data-grow="" data-at="1" data-dur="800" />
             </g>
           </g>
-          <path d="M790,102 L934,92 Q970,164 950,232 L808,246 Q832,174 790,102Z" stroke={T.white} strokeWidth="2.2" strokeDasharray={stitch(8, 3.4, 26)} data-sew="" />
+          <path d="M790,102 L934,92 Q970,164 950,232 L808,246 Q832,174 790,102Z" stroke={T.white} strokeWidth="2.2" strokeDasharray={stitch(8, 3.4, 26)} data-sew="" data-speed="1.7" />
           <path d="M782,104 L942,90" stroke={T.wood} strokeWidth="3" data-grow="" data-at="0.2" data-dur="400" />
 
           {/* the majhi at the stern, with his steering oar */}

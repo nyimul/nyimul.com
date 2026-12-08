@@ -12,7 +12,7 @@ const KALKA_OUTER = 'M168,34 C150,22 118,26 92,52 C52,90 22,138 22,190 C22,242 6
 const KALKA_MID = 'M148,60 C134,56 118,62 100,80 C68,112 46,152 46,190 C46,230 76,256 108,256 C142,256 164,230 164,198 C164,160 132,140 124,104 C120,88 130,70 148,60Z';
 const KALKA_CORE = 'M110,122 C90,142 72,168 72,192 C72,216 90,232 108,232 C128,232 140,216 140,198 C140,170 118,154 110,122Z';
 
-/** A paisley, 210 x 300. The needle sews the outline; the bands fill in behind it. */
+/** A paisley, 210 x 300. The needle sews the outer outline; the rest fills in behind it. */
 export function Kalka() {
   const petals = [0, 60, 120, 180, 240, 300];
   return (
@@ -20,13 +20,11 @@ export function Kalka() {
       <g data-next="">
         <path fillRule="evenodd" d={`${KALKA_OUTER} ${KALKA_MID}`} fill="url(#satin-red)" data-fill="" data-at="0.5" data-dur="900" />
       </g>
-      <path d={KALKA_OUTER} stroke={T.crimson} strokeWidth="2.4" strokeDasharray={stitch(8, 3.4, 61)} data-sew="" />
+      <path d={KALKA_OUTER} stroke={T.crimson} strokeWidth="2.4" strokeDasharray={stitch(8, 3.4, 61)} data-sew="" data-speed="1.4" />
       <path d={KALKA_OUTER} transform="translate(105 170) scale(1.1) translate(-105 -170)" stroke={T.indigo} strokeWidth="3.4" strokeDasharray="0.1 9" data-grow="" data-at="0.3" data-dur="1600" />
-      <g data-next="">
-        <path d={KALKA_CORE} fill="url(#satin-indigo)" data-fill="" data-at="0.6" />
-      </g>
-      <path d={KALKA_MID} stroke={T.marigold} strokeWidth="2" strokeDasharray={stitch(6, 3, 62)} data-sew="" />
-      <path d={KALKA_CORE} stroke={T.navy} strokeWidth="1.8" strokeDasharray="5 2.6" data-grow="" data-at="0.6" data-dur="700" />
+      <path d={KALKA_CORE} fill="url(#satin-indigo)" data-fill="" data-at="0.85" />
+      <path d={KALKA_MID} stroke={T.marigold} strokeWidth="2" strokeDasharray={stitch(6, 3, 62)} data-grow="" data-at="0.55" data-dur="1500" />
+      <path d={KALKA_CORE} stroke={T.navy} strokeWidth="1.8" strokeDasharray="5 2.6" data-grow="" data-at="0.8" data-dur="700" />
       <path d="M60,188 C60,222 82,244 108,244 C134,244 152,224 152,198 M132,90 C134,112 150,134 158,160" stroke={T.forest} strokeWidth="3" strokeDasharray="0.1 8" data-grow="" data-at="1" data-dur="900" />
       {petals.map((a) => (
         <path key={a} d="M0,-3 C-5,-8 -5,-15 0,-20 C5,-15 5,-8 0,-3Z" transform={`translate(106 196) rotate(${a})`} fill={a % 120 ? T.cream : T.gold} data-fill="" data-at="1" data-delay={200 + a} />
@@ -47,7 +45,7 @@ export function Ektara() {
         <path d="M60,158 C28,158 14,182 14,204 C14,232 34,250 60,250 C86,250 106,232 106,204 C106,182 92,158 60,158Z" fill="url(#satin-wood)" data-fill="" data-at="0.6" />
         <ellipse cx="60" cy="166" rx="33" ry="8" fill="url(#satin-cream)" data-fill="" data-at="0.9" />
       </g>
-      <path d="M60,158 C28,158 14,182 14,204 C14,232 34,250 60,250 C86,250 106,232 106,204 C106,182 92,158 60,158Z" stroke={T.gold} strokeWidth="2.2" strokeDasharray={stitch(7, 3, 63)} data-sew="" />
+      <path d="M60,158 C28,158 14,182 14,204 C14,232 34,250 60,250 C86,250 106,232 106,204 C106,182 92,158 60,158Z" stroke={T.gold} strokeWidth="2.2" strokeDasharray={stitch(7, 3, 63)} data-sew="" data-speed="1.5" />
       <path d="M16,206 q11,-10 22,0 t22,0 t22,0 t22,0" stroke={T.red} strokeWidth="2" strokeDasharray="5 2.6" data-grow="" data-at="0.8" data-dur="600" />
       <path d="M22,224 H98" stroke={T.cream} strokeWidth="3" strokeDasharray="0.1 8" data-grow="" data-at="1" data-dur="500" />
       <path d="M27,170 C24,112 44,62 56,24" stroke={T.marigold} strokeWidth="3.4" strokeDasharray={stitch(9, 2.6, 64)} data-sew="" />
@@ -77,7 +75,7 @@ export function Camera() {
         <path d="M24,42 H196 Q210,42 210,56 V138 Q210,152 196,152 H24 Q10,152 10,138 V56 Q10,42 24,42Z" fill="url(#satin-indigo)" data-fill="" data-at="0.6" data-dur="800" />
         <path d="M76,42 L90,20 H130 L144,42Z" fill="url(#satin-navy)" data-fill="" data-at="0.2" />
       </g>
-      <path d="M24,42 H76 L90,20 H130 L144,42 H196 Q210,42 210,56 V138 Q210,152 196,152 H24 Q10,152 10,138 V56 Q10,42 24,42Z" stroke={T.navy} strokeWidth="2.4" strokeDasharray={stitch(8, 3, 67)} data-sew="" />
+      <path d="M24,42 H76 L90,20 H130 L144,42 H196 Q210,42 210,56 V138 Q210,152 196,152 H24 Q10,152 10,138 V56 Q10,42 24,42Z" stroke={T.navy} strokeWidth="2.4" strokeDasharray={stitch(8, 3, 67)} data-sew="" data-speed="2" />
       <g data-fill="" data-at="1">
         <rect x="166" y="30" width="24" height="12" rx="3" fill="url(#satin-red)" />
         <rect x="26" y="56" width="24" height="13" rx="2" fill="url(#satin-gold)" />
@@ -87,7 +85,7 @@ export function Camera() {
       <g data-next="">
         <circle cx={cx} cy={cy} r="43" fill={T.ink} data-fill="" data-at="0.4" />
       </g>
-      <circle cx={cx} cy={cy} r="43" stroke={T.marigold} strokeWidth="2.6" strokeDasharray={stitch(7, 3, 68)} data-sew="" />
+      <circle cx={cx} cy={cy} r="43" stroke={T.marigold} strokeWidth="2.6" strokeDasharray={stitch(7, 3, 68)} data-sew="" data-speed="1.6" />
       {Array.from({ length: 10 }, (_, i) => (
         <g key={i} transform={`rotate(${i * 36} ${cx} ${cy})`}>
           <path d={petal} fill={i % 2 ? 'url(#satin-pink)' : 'url(#satin-red)'} data-fill="" data-at="1" data-delay={i * 60} />
@@ -115,7 +113,7 @@ export function Kite() {
           <path d="M96,84 L156,86 L92,172Z" fill="url(#satin-teal)" data-fill="" data-at="0.5" />
           <path d="M96,84 L36,80 L92,172Z" fill="url(#satin-pink)" data-fill="" data-at="0.75" />
         </g>
-        <path d="M96,12 L156,86 L92,172 L36,80Z" stroke={T.white} strokeWidth="2.4" strokeDasharray={stitch(8, 3, 69)} data-sew="" />
+        <path d="M96,12 L156,86 L92,172 L36,80Z" stroke={T.white} strokeWidth="2.4" strokeDasharray={stitch(8, 3, 69)} data-sew="" data-speed="1.4" />
         <path d="M96,12 L92,172 M36,80 Q96,60 156,86" stroke={T.ink} strokeWidth="1.4" strokeDasharray="5 3" opacity="0.7" data-grow="" data-at="1" data-dur="600" />
         <path d="M92,172 C78,190 108,204 94,222 S84,248 100,262" stroke={T.gold} strokeWidth="1.8" strokeDasharray={stitch(6, 3, 70)} data-sew="" />
         <g data-fill="" data-at="1">
@@ -176,7 +174,7 @@ export function UnfinishedLotus() {
           <g data-next="">
             <path d={front} fill="url(#satin-red)" data-fill="" data-at="0.5" data-dur="420" />
           </g>
-          <path d={front} stroke={T.marigold} strokeWidth="1.6" strokeDasharray="4.6 2.2" data-sew="" />
+          <path d={front} stroke={T.marigold} strokeWidth="1.6" strokeDasharray="4.6 2.2" data-sew="" data-speed="1.8" />
           <path d={`M${cx},${cy - 44} V${cy - 84}`} stroke={T.gold} strokeWidth="1.2" strokeDasharray="3 2.4" data-grow="" data-at="1" data-dur="260" />
         </g>
       ))}
