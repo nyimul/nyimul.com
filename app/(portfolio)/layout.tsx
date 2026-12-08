@@ -5,23 +5,44 @@
  * in app/(wedding)/layout.tsx. Moving between the two sites is a full page load, which is fine:
  * they are not linked to each other.
  */
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, Instrument_Sans, Tiro_Bangla } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Fraunces is a soft, slightly wonky old-style serif: warm enough to sit next to embroidery.
+// SOFT and WONK are extra axes of the variable font, used by the headings in globals.css.
+const display = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Quiet sans for body text and labels, so the stitching stays the loudest thing on the page.
+const sans = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Bengali script for the small motif captions. Not preloaded: it is only a few words.
+const bangla = Tiro_Bangla({
+  variable: "--font-tiro-bangla",
+  weight: "400",
+  subsets: ["bengali"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
   title: "nyimul.com",
   description: "Nyimul's portfolio website",
+};
+
+// Colours the browser UI (address bar on mobile) to match the cloth.
+export const viewport: Viewport = {
+  themeColor: "#17120E",
 };
 
 export default function RootLayout({
@@ -32,9 +53,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // Tells Next about the smooth scrolling in globals.css so it can pause it during route changes.
+      data-scroll-behavior="smooth"
+      className={`${display.variable} ${sans.variable} ${bangla.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        {/* Without JavaScript nothing can be sewn in, so show the finished embroidery. */}
+        <noscript>
+          <style>{`.sewn [data-sew],.sewn [data-grow],.sewn [data-fill]{visibility:visible!important;animation:none!important}.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </body>
     </html>
   );
 }
