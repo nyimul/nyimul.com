@@ -87,7 +87,7 @@ export default function Home() {
             <em>
               Nyimul.
               <Sewn className="underline" viewBox="0 0 300 24" preserveAspectRatio="none" needle={false} delay={0.9} eager>
-                <path d="M4,14 C38,3 70,22 110,12 S180,3 222,13 S276,19 296,7" stroke={T.orchid} strokeWidth="3" strokeDasharray="11 7" data-grow="" data-dur="1300" />
+                <path d="M4,14 C38,3 70,22 110,12 S180,3 222,13 S276,19 296,7" stroke={T.red} strokeWidth="3" strokeDasharray="11 7" data-grow="" data-dur="1300" />
               </Sewn>
             </em>
           </h1>
