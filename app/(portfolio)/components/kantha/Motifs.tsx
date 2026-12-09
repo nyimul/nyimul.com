@@ -1,8 +1,9 @@
+import { Flower } from './Krishnachura';
 import { T, lotusPetal, r2, stitch } from './geom';
 
 /**
- * Smaller motifs: the kalka (paisley) on the about patch, the three interest patches (ektara,
- * camera, kite), the unfinished lotus in the footer, and the repeating paar (border) strip.
+ * Smaller motifs: the kalka (paisley) on the about patch, the four interest patches (ektara,
+ * camera, hoop, kite), the unfinished lotus in the footer, and the repeating paar (border) strip.
  * All are drawn to be dropped inside a <Sewn>.
  */
 
@@ -126,6 +127,46 @@ export function Kite() {
       <g data-fill="" data-at="1">
         <path d="M26,240 L52,258 M33,236 L45,266" stroke={T.wood} strokeWidth="3" />
         <path d="M30,244 l14,9 M33,241 l13,9 M28,248 l14,9" stroke={T.cream} strokeWidth="1.3" />
+      </g>
+    </>
+  );
+}
+
+/* ── Hoop: an embroidery hoop with work in it ──────────────────────────────────────────── */
+
+/** A circle as a path, for cutting a ring out of a disc with fillRule="evenodd". */
+const disc = (cx: number, cy: number, r: number) => `M${cx - r},${cy} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 ${-2 * r},0Z`;
+
+/**
+ * A wooden embroidery hoop, about 228 x 250, with a krishnachura flower (the one on the bough)
+ * sewn on the cloth, the next leaf only chalked in, and the needle still threaded.
+ */
+export function Hoop() {
+  const cx = 110;
+  const cy = 124;
+  return (
+    <>
+      <g data-next="">
+        <circle cx={cx} cy={cy} r="80" fill="url(#satin-cream)" data-fill="" data-at="0.3" data-dur="800" />
+        <path fillRule="evenodd" d={`${disc(cx, cy, 92)} ${disc(cx, cy, 80)}`} fill="url(#satin-wood)" data-fill="" data-at="0.6" />
+      </g>
+      <circle cx={cx} cy={cy} r="92" stroke={T.bark} strokeWidth="2.4" strokeDasharray={stitch(8, 3, 71)} data-sew="" data-speed="1.6" />
+      <circle cx={cx} cy={cy} r="80" stroke={T.bark} strokeWidth="1.2" strokeDasharray="4 2.6" data-grow="" data-at="1" data-dur="700" />
+      {/* the screw that tightens the hoop */}
+      <g data-fill="" data-at="1">
+        <rect x="98" y="20" width="24" height="16" rx="3" fill="url(#satin-bark)" />
+        <rect x="104" y="9" width="12" height="13" rx="2" fill="url(#satin-gold)" />
+      </g>
+      {/* a ring of running stitch round the work */}
+      <circle cx={cx} cy={cy} r="64" stroke={T.indigo} strokeWidth="1.6" strokeDasharray="5 3.2" data-grow="" data-at="1" data-delay="200" data-dur="900" />
+      <Flower x={cx + 2} y={cy - 6} s={1.4} rot={-12} at={1} delay={300} />
+      {/* the next leaf, only chalked in so far */}
+      <path d="M66,160 C76,140 98,140 106,152 C96,166 78,170 66,160Z M68,159 L104,152" stroke={T.sky} strokeWidth="1.1" strokeDasharray="1.4 3.4" data-grow="" data-at="1" data-delay="900" data-dur="600" />
+      {/* thread from the flower out to the needle */}
+      <path d="M126,140 C150,170 160,204 194,214" stroke={T.red} strokeWidth="1.4" data-grow="" data-at="1" data-delay="1100" data-dur="700" />
+      <g data-fill="" data-at="1" data-delay="1000">
+        <path d="M191,211 L224,242" stroke={T.white} strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M190.5,210.5 L197,216.6" stroke={T.ink} strokeWidth="0.9" strokeLinecap="round" />
       </g>
     </>
   );

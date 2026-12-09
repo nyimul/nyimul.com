@@ -507,8 +507,9 @@ export default function NeedleCursor() {
       box.classList.add('is-down');
       if (e.pointerType === 'touch' || e.button !== 0) return;
       const under = e.target instanceof Element ? e.target : null;
-      // links and buttons keep working, and a press on actual text still selects it
-      if (!under || under.closest(HOT) || overText(e.clientX, e.clientY)) return;
+      // links and buttons keep working, and a press on actual text still selects it. Nothing is
+      // sewn from inside a dialog (the photo viewer): it covers the cloth, and a drag there is a swipe.
+      if (!under || under.closest(HOT) || under.closest('dialog') || overText(e.clientX, e.clientY)) return;
       pressed = { x: e.pageX, y: e.pageY };
     };
     const onUp = () => {
