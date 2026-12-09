@@ -14,7 +14,7 @@ import { SECTIONS, type Shot } from './_photos';
 
 export const metadata: Metadata = {
   title: 'Photography · nyimul.com',
-  description: 'Landscapes, architecture and portraits by Nyimul.',
+  description: 'Nature, architecture and portraits by Nyimul.',
 };
 
 /** Every photo in page order, for the viewer's next/previous. */
@@ -50,15 +50,15 @@ export default function Photography() {
             <div className="ph-head-copy">
               <p className="eyebrow">Photography</p>
               <h1>
-                Places and{' '}
+                Nature, architecture, and{' '}
                 <em>
-                  people.
+                  people
                   <Sewn className="underline" viewBox="0 0 300 24" preserveAspectRatio="none" needle={false} delay={0.6} eager>
                     <path d="M4,14 C38,3 70,22 110,12 S180,3 222,13 S276,19 296,7" stroke={T.red} strokeWidth="3" strokeDasharray="11 7" data-grow="" data-dur="1300" />
                   </Sewn>
                 </em>
               </h1>
-              <p className="lede">Mostly from my travels, all shot on a Nikon D7000.</p>
+              <p className="lede">All shot on a Nikon D7000, my parents&apos; old camera.</p>
               <ul className="ph-index" aria-label="Sections">
                 {SECTIONS.map((s, i) => (
                   <li key={s.id} style={{ '--seam': SEAM[i % SEAM.length] } as CSSProperties}>
@@ -103,10 +103,11 @@ export default function Photography() {
                       return (
                         <figure key={shot.src.src} className="shot" style={{ '--ar': ar.toFixed(4) } as CSSProperties}>
                           <Reveal delay={i * 90}>
-                            <OpenShot index={index} label={`Open ${shot.title}, ${shot.place}`}>
+                            <OpenShot index={index} label={shot.place ? `Open ${shot.title}, ${shot.place}` : `Open ${shot.title}`}>
                               <Image
                                 src={shot.src}
                                 alt={shot.alt}
+                                draggable={false}
                                 placeholder="blur"
                                 sizes={`(min-width: 1500px) ${Math.round(share * 1344)}px, (min-width: 700px) ${Math.ceil(share * 100)}vw, 100vw`}
                                 loading={index < 3 ? 'eager' : undefined}
@@ -115,7 +116,7 @@ export default function Photography() {
                             </OpenShot>
                             <figcaption>
                               <span className="shot-title">{shot.title}</span>
-                              <span className="shot-place">{shot.place}</span>
+                              {shot.place && <span className="shot-place">{shot.place}</span>}
                             </figcaption>
                           </Reveal>
                         </figure>
@@ -134,6 +135,7 @@ export default function Photography() {
           <div className="actions">
             <StitchLink href="/">Back home</StitchLink>
           </div>
+          <p className="ph-rights">All photos © Nyimul. All rights reserved.</p>
           <p className="colophon">
             <span lang="bn">নকশি কাঁথা</span> · nakshi kantha, stitched in code · © {new Date().getFullYear()} Nyimul
           </p>

@@ -2,7 +2,8 @@ import type { CSSProperties, ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Frieze from './components/Frieze';
-// import Nav from './components/Nav';
+import Nav from './components/Nav';
+import PauseOffscreen from './components/PauseOffscreen';
 import Reveal from './components/Reveal';
 import Sewn from './components/Sewn';
 import StitchLink from './components/StitchLink';
@@ -46,9 +47,8 @@ export default function Home() {
 
       {/* ── Hero ──────────────────────────────────────────────────────────────────────── */}
       <header className="hero">
-        {/* No top bar on the home page: the hero buttons below carry the same three links.
-            Uncomment to bring it back. */}
-        {/* <Nav page="home" /> */}
+        <PauseOffscreen />
+        <Nav page="home" />
 
         <div className="hero-stage">
           <div className="hero-photo">
@@ -134,13 +134,13 @@ export default function Home() {
               <Reveal>
                 <p className="eyebrow eyebrow-ink">About me</p>
                 <h2>
-                  Code, photos, and <span className="whitespace-nowrap">thread.</span>
+                  Coding, photography, music, and <span className="whitespace-nowrap">sewing.</span>
                 </h2>
               </Reveal>
               <Reveal delay={120}>
                 <p className="patch-lead">
-                  Engineering is my day job. The rest of my time goes to photography, music, and lately sewing, with
-                  kantha as the goal.
+                  I am a software engineer and a creative. This website hosts some photos I&apos;ve taken. It will
+                  continue to be updated with what I love: music, sewing, and creative projects.
                 </p>
                 <p>
                   Currently, I work at Humana on intake and automation platforms that support large-scale Medicare and
