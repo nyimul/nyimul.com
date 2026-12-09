@@ -504,7 +504,8 @@ html.has-needle .sew-hint {
   width: var(--art-w);
   aspect-ratio: 1000 / 820;
   margin-left: calc(50vw - 0.52 * var(--art-w));
-  margin-top: 4.1rem;
+  /* clear of the nav: the top leaves otherwise brush the links */
+  margin-top: 5.4rem;
   flex: none;
 }
 
@@ -592,6 +593,11 @@ html.has-needle .sew-hint {
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   line-height: 0.94;
   letter-spacing: -0.035em;
+}
+
+/* even lines, so "people" is never left alone on the last one */
+.ph-head h1 {
+  text-wrap: balance;
 }
 
 :is(.hero, .ph-head) h1 em {
@@ -708,6 +714,11 @@ html.has-needle .sew-hint {
   animation: petal-fall var(--time, 14s) linear var(--wait, 0s) infinite;
 }
 
+/* once the hero is scrolled away, the petals and the scroll cue stop (see PauseOffscreen.tsx) */
+.hero[data-offscreen="true"] :is(.petal-fall svg, .scroll-cue) {
+  animation-play-state: paused;
+}
+
 @keyframes petal-fall {
   0% {
     opacity: 0;
@@ -738,7 +749,7 @@ html.has-needle .sew-hint {
     --art-w: min(61vw, 108vh, 980px);
     position: absolute;
     right: max(-3.5vw, -70px);
-    top: max(4.2rem, calc(50% - 0.62 * var(--art-w) * 0.82));
+    top: max(5.5rem, calc(50% - 0.62 * var(--art-w) * 0.82));
     margin: 0;
   }
 
@@ -845,12 +856,28 @@ html.has-needle .sew-hint {
   scroll-margin-top: 1rem;
 }
 
+/* Phones: the patch lies straight, and its shadow is a box-shadow on ::before rather than
+   filter: drop-shadow. A filter over something this tall, rotated, with the fine weave inside,
+   is costly to redraw, and the rotated weave breaks into shifting bands at phone pixel ratios:
+   the patch flickered while scrolling. The tilt comes back on wide screens. */
 .patch {
   position: relative;
   max-width: 72rem;
   margin-inline: auto;
-  transform: rotate(-0.5deg);
-  filter: drop-shadow(0 26px 34px rgb(0 0 0 / 0.5));
+}
+
+.patch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 26px 34px rgb(0 0 0 / 0.5);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .patch {
+    transform: rotate(-0.5deg);
+  }
 }
 
 /* the cloth itself: linen weave, a red-and-indigo sari border down the left edge, and
@@ -1422,6 +1449,15 @@ html.has-needle .sew-hint {
   border-radius: 3px;
 }
 
+/* no "Save image" on a long-press (iOS) and no selecting the photo: a speed bump, like the
+   right-click one in PhotoViewer.tsx */
+.shot-open img,
+.viewer-img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
 /* each photo is tacked onto the quilt with a running stitch just outside its edge */
 .shot-open::after {
   content: "";
@@ -1482,6 +1518,17 @@ html.has-needle .sew-hint {
 .ph-foot .actions {
   justify-content: center;
   margin-top: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.ph-rights {
+  margin-top: clamp(2.2rem, 5vw, 3rem);
+  padding-inline: var(--gutter);
+  font-size: 0.9rem;
+  color: var(--body);
+}
+
+.ph-rights + .colophon {
+  margin-top: 0.9rem;
 }
 
 /* ── The photo viewer (photography/_components/PhotoViewer.tsx) ──────────────────────── */

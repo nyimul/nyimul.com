@@ -20,6 +20,19 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Asks AI not to train on anything here, pages or photos. "noai, noimageai" is honored by
+        // some image scrapers (img2dataset, the tool behind the big public image datasets);
+        // tdm-reservation: 1 is the machine-readable "rights reserved" that EU law asks AI
+        // companies to respect. Requests, not locks; see app/robots.ts.
+        // Keep this rule ABOVE the /hridee one: when two rules set the same header the last one
+        // wins, and /hridee must get its own X-Robots-Tag (noindex).
+        source: "/(.*)",
+        headers: [
+          { key: "X-Robots-Tag", value: "noai, noimageai" },
+          { key: "tdm-reservation", value: "1" },
+        ],
+      },
+      {
         // UNLISTED wedding site: header-level "do not index" for /hridee and everything under it.
         // Pairs with the `robots` metadata in app/(wedding)/layout.tsx.
         // Do NOT add /hridee to a robots.txt: that file is public and would advertise the URL.

@@ -17,6 +17,10 @@ const OpenContext = createContext<(index: number, from: HTMLElement) => void>(()
 
 const SWIPE = 50; // px sideways before a drag counts as a swipe
 
+/** No "Save image as" on a right-click. Only a speed bump (a screenshot still works), but it stops
+ *  the easiest way to take a photo. Long-press on phones is stopped in CSS (-webkit-touch-callout). */
+const noMenu = (e: { preventDefault: () => void }) => e.preventDefault();
+
 export function PhotoViewer({ shots, children }: { shots: Shot[]; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const swipeFrom = useRef<{ x: number; y: number } | null>(null);
@@ -87,10 +91,19 @@ export function PhotoViewer({ shots, children }: { shots: Shot[]; children: Reac
 
         {shot && index !== null && (
           <figure className="viewer-figure">
-            <Image key={shot.src.src} src={shot.src} alt={shot.alt} sizes="100vw" placeholder="blur" className="viewer-img" />
+            <Image
+              key={shot.src.src}
+              src={shot.src}
+              alt={shot.alt}
+              sizes="100vw"
+              placeholder="blur"
+              className="viewer-img"
+              draggable={false}
+              onContextMenu={noMenu}
+            />
             <figcaption className="viewer-caption">
               <span className="shot-title">{shot.title}</span>
-              <span className="shot-place">{shot.place}</span>
+              {shot.place && <span className="shot-place">{shot.place}</span>}
             </figcaption>
           </figure>
         )}
@@ -125,7 +138,13 @@ export function PhotoViewer({ shots, children }: { shots: Shot[]; children: Reac
 export function OpenShot({ index, label, children }: { index: number; label: string; children: ReactNode }) {
   const open = useContext(OpenContext);
   return (
-    <button type="button" className="shot-open" aria-label={label} onClick={(e) => open(index, e.currentTarget)}>
+    <button
+      type="button"
+      className="shot-open"
+      aria-label={label}
+      onClick={(e) => open(index, e.currentTarget)}
+      onContextMenu={noMenu}
+    >
       {children}
     </button>
   );

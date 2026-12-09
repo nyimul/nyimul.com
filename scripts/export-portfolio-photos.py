@@ -9,8 +9,10 @@ Run from the repo root (needs Python 3 with pillow, numpy and rawpy; a throwaway
 Originals are never modified and never belong in git. Output names are by subject (see PLAN), and
 app/(portfolio)/photography/_photos/index.ts says where each one goes on the page, with its caption.
 
-- 2400px on the long edge, JPEG 85. The lightbox shows a photo as big as the screen, and next/image
-  only ever scales down, so this is the largest size any visitor gets.
+- 2000px on the long edge, JPEG 85. The lightbox shows a photo as big as the screen, and next/image
+  only ever scales down, so this is the largest size anyone can download: sharp on a screen, too
+  small to print well. The full-size originals stay with you, which is also your proof they're yours.
+- A small "© nyimul.com" in the bottom-right corner (see watermark). --no-mark leaves it off.
 - Converted to sRGB. The Camera Raw exports are tagged Display P3 or Adobe RGB; anything that drops
   the tag would show those washed out, so the colours are converted once here and tagged sRGB.
 - No EXIF, XMP or GPS: the camera's serial number and the Camera Raw history do not ride along.
@@ -21,9 +23,11 @@ app/(portfolio)/photography/_photos/index.ts says where each one goes on the pag
 import argparse, io, os
 import numpy as np
 import rawpy
-from PIL import Image, ImageCms, ImageFilter, ImageOps
+from PIL import Image, ImageCms, ImageDraw, ImageFilter, ImageFont, ImageOps
 
-LONG = 2400
+LONG = 2000
+MARK = "© nyimul.com"
+MARK_FONT = "C:/Windows/Fonts/georgiai.ttf"  # Georgia Italic, close to the site's italic serif
 SRGB = ImageCms.createProfile("sRGB")
 SRGB_BYTES = ImageCms.ImageCmsProfile(SRGB).tobytes()
 
@@ -52,9 +56,18 @@ PLAN = {
     # portraits
     "portrait-diner": "portraits of my friend in virginia highland atl/DSC_7276_full.jpg",
     "portrait-mirrors": "portraits of my friend in virginia highland atl/DSC_7361.jpg",
-    "portrait-alley": "portraits of my friend in virginia highland atl/DSC_7520.jpg",
     "high-museum-us": "high museum with my woman.jpg",
     "apple-picking": "DSC_8493.JPG",
+    # phase 2 (Dec 2026)
+    "fall-trees": "phase 2/fall trees.jpg",
+    "fall-lights-midtown": "phase 2/fall trees midtown.jpg",
+    "high-museum-gallery": "phase 2/high museum.jpg",
+    "frog-friend": "phase 2/frog friend.jpg",
+    "portrait-getty": "phase 2/portrait at The Getty in california.JPG",
+    "portrait-zinnias": "phase 2/portrait in flowers.jpg",
+    "portrait-ginkgo": "phase 2/portrait outside high museum.jpg",
+    "portrait-clouds": "phase 2/portrait with clouds.jpg",
+    "snow-angel": "phase 2/snow angel.jpg",
 }
 
 
@@ -115,9 +128,31 @@ def load(path):
     return im
 
 
-def export_photo(src_path, out_path):
+def watermark(im):
+    """A small "© nyimul.com" in the bottom-right corner: white and partly see-through, over a soft
+    shadow so it reads on a bright corner as well as a dark one. Sized from the short edge, so it is
+    the same size on wide and tall photos. Anyone can crop it off; it is there so a copy that gets
+    passed around still says where it came from."""
+    w, h = im.size
+    size = max(12, round(min(w, h) * 0.02))
+    font = ImageFont.truetype(MARK_FONT, size)
+    pad = round(size * 1.3)
+    at = (w - pad, h - pad)
+
+    def layer(fill, blur=0):
+        mask = Image.new("L", im.size, 0)
+        ImageDraw.Draw(mask).text(at, MARK, font=font, fill=fill, anchor="rs")
+        return mask.filter(ImageFilter.GaussianBlur(blur)) if blur else mask
+
+    im = Image.composite(Image.new("RGB", im.size, (0, 0, 0)), im, layer(120, size * 0.15))
+    return Image.composite(Image.new("RGB", im.size, (255, 255, 255)), im, layer(170))
+
+
+def export_photo(src_path, out_path, mark=True):
     im = load(src_path)
     im.thumbnail((LONG, LONG), Image.LANCZOS)
+    if mark:
+        im = watermark(im)
     clean = Image.new("RGB", im.size)
     clean.paste(im)  # a fresh image: nothing from the original rides along (EXIF, XMP, comments)
     clean.save(out_path, "JPEG", quality=85, optimize=True, progressive=True, icc_profile=SRGB_BYTES)
@@ -145,6 +180,7 @@ def main():
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", default="", help="comma-separated output names, to re-export just those")
+    ap.add_argument("--no-mark", action="store_true", help="leave the corner watermark off")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     only = {s.strip() for s in args.only.split(",") if s.strip()}
@@ -154,7 +190,7 @@ def main():
         if only and name not in only:
             continue
         out = os.path.join(args.out, f"{name}.jpg")
-        w, h = export_photo(os.path.join(args.src, src), out)
+        w, h = export_photo(os.path.join(args.src, src), out, mark=not args.no_mark)
         problems = verify(out)
         kb = os.path.getsize(out) // 1024
         total += kb
