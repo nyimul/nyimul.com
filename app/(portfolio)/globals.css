@@ -410,6 +410,23 @@ html.has-needle .sew-hint {
   transform: scaleX(1);
 }
 
+/* The name and three links do not fit across a phone: there the flower alone links home and
+   "Photography" becomes "Photos". */
+.nav-short {
+  display: none;
+}
+
+@media (max-width: 479px) {
+  .nav-mark-name,
+  .nav-long {
+    display: none;
+  }
+
+  .nav-short {
+    display: inline;
+  }
+}
+
 .menu {
   position: absolute;
   right: 0;
@@ -557,7 +574,19 @@ html.has-needle .sew-hint {
   background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px);
 }
 
-.hero h1 {
+/* the title is long for a phone: without the dash, and a little tighter, it stays on one line */
+@media (max-width: 419px) {
+  .hero .eyebrow {
+    letter-spacing: 0.16em;
+  }
+
+  .hero .eyebrow::before {
+    display: none;
+  }
+}
+
+/* the big greeting; the photography page's heading uses it too */
+:is(.hero, .ph-head) h1 {
   margin-top: 0.9rem;
   font-size: clamp(3.3rem, 15.5vw, 5rem);
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
@@ -565,7 +594,7 @@ html.has-needle .sew-hint {
   letter-spacing: -0.035em;
 }
 
-.hero h1 em {
+:is(.hero, .ph-head) h1 em {
   position: relative;
   display: inline-block;
   font-style: italic;
@@ -573,7 +602,7 @@ html.has-needle .sew-hint {
   white-space: nowrap;
 }
 
-.hero h1 .underline {
+:is(.hero, .ph-head) h1 .underline {
   position: absolute;
   left: -2%;
   bottom: -0.2em;
@@ -1043,6 +1072,48 @@ html.has-needle .sew-hint {
   --tilt: -0.8deg;
 }
 
+.swatch-green {
+  --ground: #1d4f3d;
+  --edge: var(--accent);
+  --tilt: 1.6deg;
+}
+
+/* A swatch that goes somewhere: the link in its heading stretches over the whole cloth. */
+.swatch-link {
+  color: inherit;
+}
+
+.swatch-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.swatch-link span {
+  display: inline-block;
+  color: #b3261f;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.swatch:hover .swatch-link span {
+  transform: translateX(5px);
+}
+
+.swatch-link:hover {
+  color: inherit;
+}
+
+.swatch-link:focus-visible {
+  outline: none;
+}
+
+.swatch-link:focus-visible::before {
+  outline: 2px dashed var(--accent);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
 .swatch .sewn {
   height: clamp(180px, 22vw, 250px);
   width: auto;
@@ -1064,13 +1135,21 @@ html.has-needle .sew-hint {
   color: var(--ink);
 }
 
-@media (min-width: 760px) {
+/* two by two on tablets, a row of four on wide screens; every other one sits a little lower */
+@media (min-width: 640px) {
   .swatches {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .swatch:nth-child(2) {
+  .swatches > .swatch:nth-child(even) {
     translate: 0 1.6rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .swatches {
+    max-width: 84rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -1122,27 +1201,437 @@ html.has-needle .sew-hint {
   color: var(--body);
 }
 
-/* ── Stub pages (photography) ────────────────────────────────────────────────────────── */
+/* ── Photography page (photography/page.tsx) ─────────────────────────────────────────── */
 
-.stub {
-  min-height: 100svh;
+.nav-link[aria-current="page"] {
+  color: var(--heading);
+}
+
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.ph-head {
+  position: relative;
+  padding: 5.2rem var(--gutter) clamp(0.5rem, 3vw, 2rem);
+  overflow: clip;
+}
+
+/* the same warm glow as the home hero, from the top right */
+.ph-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(64vw 44vw at 88% 0%, rgb(228 64 46 / 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.ph-head-body {
+  position: relative;
+  max-width: 84rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.ph-head-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* the camera swatch from the home page, sewn again here */
+.ph-head-art {
+  order: -1;
+  justify-self: center;
+  width: min(9.5rem, 46vw);
+  padding: 1.3rem 0.8rem 1.1rem;
+}
+
+.ph-head-art .sewn {
+  height: 84px;
+}
+
+.ph-head-art .caption {
+  margin-top: 0.2rem;
+}
+
+/* links down to each section: little cloth labels tacked on in running stitch */
+.ph-index {
+  margin-top: 1.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.ph-index a {
+  display: inline-block;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 1.5px dashed var(--seam);
+  color: var(--heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.ph-index a:hover {
+  transform: translateY(-2px) rotate(-1.5deg);
+  background: var(--patch);
+  color: var(--patch-ink);
+}
+
+/* small enough on phones for all three to sit on one line */
+@media (max-width: 479px) {
+  .ph-index {
+    gap: 0.4rem;
+  }
+
+  .ph-index a {
+    padding: 0.45rem 0.62rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.07em;
+  }
+}
+
+@media (min-width: 900px) {
+  .ph-head {
+    padding-top: 8rem;
+  }
+
+  .ph-head-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .ph-head-copy {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ph-head h1 {
+    font-size: clamp(4rem, 7vw, 6.8rem);
+  }
+
+  .ph-head-art {
+    order: 0;
+    width: 17rem;
+    margin-right: clamp(0rem, 4vw, 4rem);
+    padding: 2.2rem 1.4rem 1.9rem;
+  }
+
+  .ph-head-art .sewn {
+    height: 200px;
+  }
+
+  .ph-index {
+    justify-content: flex-start;
+  }
+}
+
+.ph-section {
+  max-width: calc(84rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) var(--gutter) 0;
+  scroll-margin-top: 0.5rem;
+}
+
+/* the section name, its Bengali label, then a seam running off to the edge */
+.ph-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1.2rem;
+  margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.ph-section-head::after {
+  content: "";
+  flex: 1 1 4rem;
+  align-self: center;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--subtle) 0 8px, transparent 8px 14px);
+  opacity: 0.45;
+}
+
+.ph-section-head h2 {
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+}
+
+.ph-section-head .caption {
+  margin: 0;
+  padding: 0;
+  justify-content: flex-start;
+}
+
+/* Phones: one photo per line, full width. Wider screens: the rows chosen in photography/_lib/
+   rows.ts. In a row each photo grows from nothing in proportion to its aspect ratio (--ar), so
+   they all come out the same height and the row fills the width exactly, nothing cropped. */
+.ph-grid,
+.ph-row {
+  display: grid;
+  gap: 2.4rem;
+}
+
+@media (min-width: 700px) {
+  .ph-grid {
+    gap: clamp(1.8rem, 2.6vw, 2.6rem);
+  }
+
+  .ph-row {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(1.1rem, 1.7vw, 1.7rem);
+  }
+
+  .shot {
+    flex: var(--ar) 1 0;
+    min-width: 0;
+  }
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--cloth-raised);
+  cursor: zoom-in;
+}
+
+.shot-open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+/* each photo is tacked onto the quilt with a running stitch just outside its edge */
+.shot-open::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 1.5px dashed rgb(245 230 200 / 0.2);
+  border-radius: 7px;
+  pointer-events: none;
+  transition:
+    inset 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.4s;
+}
+
+.shot-open:hover::after,
+.shot-open:focus-visible::after {
+  inset: -10px;
+  border-color: var(--accent);
+}
+
+.shot-open:focus-visible {
+  outline: none;
+}
+
+.shot figcaption,
+.viewer-caption {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.75rem;
+}
+
+.shot-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: var(--heading);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+
+.shot-place {
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.ph-foot {
+  margin-top: clamp(4rem, 9vw, 7rem);
+  padding-bottom: 2.5rem;
+  text-align: center;
+  background: radial-gradient(70vw 30rem at 50% 100%, rgb(228 64 46 / 0.12), transparent 70%);
+}
+
+.ph-foot .actions {
+  justify-content: center;
+  margin-top: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+/* ── The photo viewer (photography/_components/PhotoViewer.tsx) ──────────────────────── */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--body);
+  overscroll-behavior: contain;
+  /* sideways drags come to the script as swipes; pinch-zoom still works */
+  touch-action: pan-y pinch-zoom;
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  animation: viewer-in 0.3s ease-out;
+}
+
+.viewer::backdrop {
+  background: rgb(15 11 8 / 0.96);
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.viewer-figure {
+  min-height: 0;
+  margin: 0;
+  padding: 4.2rem 0.75rem 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2rem;
-  padding: 4rem var(--gutter);
+}
+
+.viewer-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 11.5rem);
+  border-radius: 2px;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+}
+
+.viewer-caption {
+  justify-content: center;
   text-align: center;
 }
 
-.stub .swatch {
-  width: min(20rem, 80vw);
-  padding-bottom: 2.6rem;
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding: 0.9rem 1rem calc(1.1rem + env(safe-area-inset-bottom));
 }
 
-.stub h1 {
-  font-size: clamp(2.4rem, 7vw, 4.4rem);
-  font-style: italic;
+.viewer-count {
+  min-width: 4.5rem;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--subtle);
+}
+
+/* round buttons outlined in running stitch */
+.viewer-btn {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px dashed rgb(245 230 200 / 0.45);
+  background: rgb(245 230 200 / 0.06);
+  color: var(--heading);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.viewer-btn:hover {
+  background: var(--patch);
+  border-color: var(--red);
+  color: var(--patch-ink);
+}
+
+.viewer-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.viewer-close {
+  position: absolute;
+  top: max(0.8rem, env(safe-area-inset-top));
+  right: 0.8rem;
+  z-index: 2;
+}
+
+.viewer-preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .viewer-figure {
+    padding-inline: 5rem;
+  }
+
+  .viewer-close {
+    top: 1.4rem;
+    right: 1.6rem;
+  }
+}
+
+/* the page stays put behind the viewer */
+html:has(.viewer[open]) {
+  overflow: hidden;
+}
+
+/* The needle cursor lives on the page, under the viewer, so the viewer gets the system cursor. */
+html.has-needle .viewer,
+html.has-needle .viewer * {
+  cursor: auto !important;
+}
+
+html.has-needle .viewer button {
+  cursor: pointer !important;
 }
 
 /* ── Ambient movement: starts when a piece has been sewn (data-state="done") ─────────── */

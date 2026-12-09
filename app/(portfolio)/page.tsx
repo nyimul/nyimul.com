@@ -2,19 +2,19 @@ import type { CSSProperties, ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Frieze from './components/Frieze';
-import ProjectsDropdown from './components/ProjectsDropdown';
+// import Nav from './components/Nav';
 import Reveal from './components/Reveal';
 import Sewn from './components/Sewn';
 import StitchLink from './components/StitchLink';
+import { GITHUB } from './components/links';
 import Defs from './components/kantha/Defs';
 import { T } from './components/kantha/geom';
 import HeroArt, { HERO } from './components/kantha/HeroArt';
-import { Flower, LOOSE_PETAL } from './components/kantha/Krishnachura';
-import { Camera, Ektara, Kalka, Kite, Paar, UnfinishedLotus } from './components/kantha/Motifs';
+import { LOOSE_PETAL } from './components/kantha/Krishnachura';
+import { Camera, Ektara, Hoop, Kalka, Kite, Paar, UnfinishedLotus } from './components/kantha/Motifs';
 import RiverScene, { RIVER } from './components/kantha/RiverScene';
 import RoadScene, { ROAD } from './components/kantha/RoadScene';
 
-const GITHUB = 'https://github.com/nyimul';
 
 // Loose petals drifting down from the bough: [left %, size px, seconds to fall, wait, sideways drift px]
 const PETALS: [number, number, number, number, number][] = [
@@ -46,22 +46,9 @@ export default function Home() {
 
       {/* ── Hero ──────────────────────────────────────────────────────────────────────── */}
       <header className="hero">
-        <nav className="nav" aria-label="Main">
-          <Link href="/" className="nav-mark" aria-label="Nyimul, home">
-            {/* a single krishnachura flower, the same one the needle sews on the bough */}
-            <svg viewBox="-34 -34 68 68" aria-hidden="true" fill="none" strokeLinecap="round">
-              <Flower x={0} y={0} />
-            </svg>
-            nyimul
-          </Link>
-          <div className="nav-links">
-            <a href="#about" className="nav-link">
-              About
-            </a>
-            {/* <a href="/photography" className="nav-link">Photography</a> */}
-            <ProjectsDropdown />
-          </div>
-        </nav>
+        {/* No top bar on the home page: the hero buttons below carry the same three links.
+            Uncomment to bring it back. */}
+        {/* <Nav page="home" /> */}
 
         <div className="hero-stage">
           <div className="hero-photo">
@@ -81,7 +68,7 @@ export default function Home() {
         </div>
 
         <div className="hero-copy">
-          <p className="eyebrow">Software engineer</p>
+          <p className="eyebrow">Software engineer &amp; a Creative</p>
           <h1>
             Hi! I&apos;m{' '}
             <em>
@@ -91,14 +78,12 @@ export default function Home() {
               </Sewn>
             </em>
           </h1>
-          <p className="lede">
-            I build backend, data, and full-stack systems. Outside of engineering: music, photography, and creative,
-            user-focused projects.
-          </p>
+          <p className="lede">I build software, take photos, and love music. Lately, I&apos;m learning to sew.</p>
           <div className="actions">
-            <StitchLink href="#about" solid>
-              About me
+            <StitchLink href="/photography" solid>
+              See my photos
             </StitchLink>
+            <StitchLink href="#about">About me</StitchLink>
             <StitchLink href={GITHUB}>
               Github <span aria-hidden="true">↗</span>
             </StitchLink>
@@ -149,14 +134,13 @@ export default function Home() {
               <Reveal>
                 <p className="eyebrow eyebrow-ink">About me</p>
                 <h2>
-                  Backend, data, and <span className="whitespace-nowrap">full-stack.</span>
+                  Code, photos, and <span className="whitespace-nowrap">thread.</span>
                 </h2>
               </Reveal>
               <Reveal delay={120}>
                 <p className="patch-lead">
-                  I&apos;m a software engineer focused on backend, data, and full-stack development, with experience
-                  building scalable healthcare systems using Python, PySpark, Databricks, Kafka, Azure, .NET, Java, and
-                  React.
+                  Engineering is my day job. The rest of my time goes to photography, music, and lately sewing, with
+                  kantha as the goal.
                 </p>
                 <p>
                   Currently, I work at Humana on intake and automation platforms that support large-scale Medicare and
@@ -198,8 +182,8 @@ export default function Home() {
       {/* ── Outside of engineering ────────────────────────────────────────────────────── */}
       <section className="interests">
         <Reveal className="interests-head">
-          <p className="eyebrow">Outside of engineering</p>
-          <h2>I&apos;m passionate about music, photography, and building creative, user-focused projects.</h2>
+          <p className="eyebrow">The creative side</p>
+          <h2>I&apos;m passionate about music, photography, sewing, and building creative, user-focused projects.</h2>
         </Reveal>
         <div className="swatches">
           <Reveal className="swatch swatch-indigo">
@@ -216,13 +200,28 @@ export default function Home() {
             <Sewn viewBox="-20 -40 260 230" needle={1.25} threshold={0.4}>
               <Camera />
             </Sewn>
-            <h3>Photography</h3>
+            <h3>
+              {/* the link covers the whole swatch (.swatch-link::before) */}
+              <Link href="/photography" className="swatch-link">
+                Photography <span aria-hidden="true">→</span>
+              </Link>
+            </h3>
             <p className="caption caption-ink">
               <span lang="bn">ক্যামেরা</span>
               <span>camera</span>
             </p>
           </Reveal>
-          <Reveal className="swatch swatch-red" delay={240}>
+          <Reveal className="swatch swatch-green" delay={240}>
+            <Sewn viewBox="2 0 232 252" needle={1.3} threshold={0.4}>
+              <Hoop />
+            </Sewn>
+            <h3>Sewing</h3>
+            <p className="caption">
+              <span lang="bn">কাঁথা</span>
+              <span>kantha</span>
+            </p>
+          </Reveal>
+          <Reveal className="swatch swatch-red" delay={360}>
             <Sewn viewBox="-20 -4 220 280" needle={1.3} threshold={0.4}>
               <Kite />
             </Sewn>

@@ -25,7 +25,11 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    // already on screen (near the top of a page, or arrived at by a #link): settle in now
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+      el.dataset.in = 'true';
+      return;
+    }
 
     el.dataset.in = 'false';
     const io = new IntersectionObserver(
