@@ -8,11 +8,12 @@
  * Shows ONLY the events the signed-in party is invited to. The page passes them in already
  * filtered (see _lib/party.ts); this component never imports the full events list.
  *
- * Colors come from `eventColors` in content.ts, for the party's own family's side. This renders
- * on the server, so the other side's colors never reach the browser.
+ * Colors come from `eventColors` in content.ts, and the line under them from `eventColorNotes`,
+ * both for the party's own family's side. This renders on the server, so the other side's colors
+ * never reach the browser.
  */
 import { googleCalendarUrl } from "../../_lib/calendar";
-import { colorsToWearLabel, dressCodeLabel, eventColors } from "../../_lib/content";
+import { colorsToWearLabel, dressCodeLabel, eventColorNotes, eventColors } from "../../_lib/content";
 import { formatDate, formatTime, paletteColors } from "../../_lib/format";
 import type { EventId, Family, Venue, WeddingEvent } from "../../_lib/types";
 import { cardClass, smallButton } from "../../_lib/ui";
@@ -35,24 +36,29 @@ function directionsUrl(venue: Venue): string {
   );
 }
 
-function EventColors({ colors, eventName }: { colors: string[]; eventName: string }) {
-  if (colors.length === 0) return null;
+function EventColors({ colors, note, eventName }: { colors: string[]; note: string; eventName: string }) {
+  if (colors.length === 0 && !note) return null;
   return (
     <div className="mt-5 border-t border-accent-soft pt-4">
-      <p className="text-[15px] font-semibold text-muted">{colorsToWearLabel}</p>
-      <div
-        role="img"
-        aria-label={`Suggested colors to wear to the ${eventName}`}
-        className="mt-2.5 flex flex-wrap gap-1.5 md:gap-2"
-      >
-        {colors.map((color, i) => (
-          <span
-            key={`${color}-${i}`}
-            className="h-9 w-9 rounded-full ring-1 ring-inset ring-ink/15 md:h-10 md:w-10"
-            style={{ backgroundColor: color }}
-          />
-        ))}
-      </div>
+      {colors.length > 0 && (
+        <>
+          <p className="text-[15px] font-semibold text-muted">{colorsToWearLabel}</p>
+          <div
+            role="img"
+            aria-label={`Suggested colors to wear to the ${eventName}`}
+            className="mt-2.5 flex flex-wrap gap-1.5 md:gap-2"
+          >
+            {colors.map((color, i) => (
+              <span
+                key={`${color}-${i}`}
+                className="h-9 w-9 rounded-full ring-1 ring-inset ring-ink/15 md:h-10 md:w-10"
+                style={{ backgroundColor: color }}
+              />
+            ))}
+          </div>
+        </>
+      )}
+      {note && <p className={colors.length > 0 ? "mt-3" : undefined}>{note}</p>}
     </div>
   );
 }
@@ -99,7 +105,11 @@ export default function Events({ events, onlyFor, family }: Props) {
                 </a>
                 <AddToCalendar icsUrl={`/hridee/calendar/${event.id}.ics`} googleUrl={googleCalendarUrl(event)} />
               </div>
-              <EventColors colors={paletteColors(eventColors[event.id][family])} eventName={event.name} />
+              <EventColors
+                colors={paletteColors(eventColors[event.id][family])}
+                note={eventColorNotes[event.id][family]}
+                eventName={event.name}
+              />
             </li>
           ))}
         </ul>

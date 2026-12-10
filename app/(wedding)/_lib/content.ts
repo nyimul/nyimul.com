@@ -44,12 +44,20 @@ const nikkahColors = ["#FFE4E1", "#FBF0C4", "#D0F0C0", "#E3DAF0", "#D5E9F5"]; //
 
 export const eventColors: Record<EventId, Record<Family, string[]>> = {
   nikkah: { nyimul: nikkahColors, hridee: nikkahColors },
-  // Both sides share the same two oranges; Nyimul's side adds pinks, Hridee's side adds greens.
   holud: {
-    nyimul: ["#E8701A", "#E0218A", "#FFA000", "#F77FBE"], // deep orange, amber, bright pink, hot pink (coolors.co/e8701a-ffa000-f77fbe-e0218a)
+    nyimul: ["#9ACD32", "#2C5F2D", "#CC6600", "#F77FBE"], // lime green, forest green, burnt orange, pink (coolors.co/9acd32-2c5f2d-cc6600-f77fbe)
     hridee: ["#E8701A", "#2E8B57", "#FFA000", "#50C878"], // deep orange, amber, sea green, emerald (coolors.co/e8701a-ffa000-2e8b57-50c878)
   },
   reception: { nyimul: [], hridee: [] }, // no palette for now; see receptionColors above
+};
+
+/**
+ * One extra line under an event's colors, for one side. Leave it "" to show nothing.
+ */
+export const eventColorNotes: Record<EventId, Record<Family, string>> = {
+  nikkah: { nyimul: "", hridee: "" },
+  holud: { nyimul: "Floral prints are encouraged.", hridee: "Floral prints are encouraged." },
+  reception: { nyimul: "", hridee: "" },
 };
 
 /**
